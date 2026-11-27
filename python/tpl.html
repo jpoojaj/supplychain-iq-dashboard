@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SupplyChain IQ — Smart Supply Chain Intelligence</title>
+<style>
+:root{--bg:#060d1f;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.1);--tx:#e8eefc;--mut:#8ea0c4;--teal:#14b8a6;--blue:#3b82f6;--or:#f97316;--red:#ef4444;--pu:#8b5cf6}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#16346e55,transparent),radial-gradient(900px 500px at 100% 0,#14b8a622,transparent),var(--bg);color:var(--tx);padding:24px;min-height:100vh}
+.wrap{max-width:1380px;margin:auto}header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font-size:30px;letter-spacing:-.5px;background:linear-gradient(90deg,#fff,#7dd3fc 60%,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.filters{display:flex;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 14px;backdrop-filter:blur(8px)}
+.fg label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);display:block;margin-bottom:4px}.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:transparent;color:var(--tx);padding:5px 11px;border-radius:99px;font-size:12px;cursor:pointer;transition:.2s}.chip:hover{border-color:var(--teal)}.chip.on{background:linear-gradient(135deg,var(--teal),var(--blue));border-color:transparent;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;backdrop-filter:blur(8px);animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kpi{grid-column:span 3;position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}.kpi .l{font-size:11px;letter-spacing:1px;color:var(--mut);text-transform:uppercase}.kpi .v{font-size:32px;font-weight:800;color:var(--c);margin:6px 0 2px;letter-spacing:-1px}.kpi .s{font-size:12px;color:var(--mut)}
+h2{font-size:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}h2 small{color:var(--mut);font-weight:400;font-size:11px}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.row{display:grid;grid-template-columns:118px 1fr 56px;gap:8px;align-items:center;margin:7px 0;font-size:12px}.row .n{color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.bar{height:11px;background:#ffffff10;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c,var(--teal));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.donut{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.ring{width:150px;height:150px;border-radius:50%;position:relative;transition:.6s}.ring:after{content:"";position:absolute;inset:26px;background:#0b1630;border-radius:50%}.ring b{position:absolute;inset:0;display:grid;place-items:center;z-index:2;font-size:22px}
+.leg div{font-size:12px;margin:6px 0;display:flex;gap:8px;align-items:center}.leg i{width:10px;height:10px;border-radius:3px}
+svg text{fill:var(--mut);font-size:10px}.heat{display:grid;grid-template-columns:130px repeat(4,1fr);gap:3px;font-size:11px;max-height:420px;overflow:auto}.heat div{padding:5px;border-radius:5px;text-align:center}.heat .h{color:var(--mut);font-size:10px;text-transform:uppercase;position:sticky;top:0;background:#0b1630;z-index:1}.heat .r{text-align:left;color:var(--tx)}
+table{width:100%;border-collapse:collapse;font-size:12px}th{color:var(--mut);font-weight:500;text-align:left;padding:6px;font-size:10px;text-transform:uppercase;letter-spacing:.6px}td{padding:7px 6px;border-top:1px solid var(--bd)}.pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.met{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.met div{background:#ffffff0a;border-radius:12px;padding:10px;text-align:center}.met b{display:block;font-size:20px;color:var(--teal)}.met span{font-size:10px;color:var(--mut);text-transform:uppercase}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.rec div{background:#ffffff08;border:1px solid var(--bd);border-radius:14px;padding:14px}.rec b{display:block;margin-bottom:6px;color:#7dd3fc;font-size:13px}.rec p{font-size:12px;color:var(--mut);line-height:1.5}
+.scorer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}select{background:#0b1630;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px}
+footer{text-align:center;color:var(--mut);font-size:11px;margin:20px 0}
+@media(max-width:900px){.kpi{grid-column:span 6}.s8,.s7,.s6,.s5,.s4{grid-column:span 12}}
+</style></head><body><div class="wrap">
+<header><div><h1>SupplyChain IQ</h1><div class="sub">Smart Supply Chain Intelligence · DataCo dataset · 180,519 order lines · Jan 2015 – Jan 2018</div></div>
+<div class="filters"><div class="fg"><label>Market</label><div class="chips" id="fm"></div></div><div class="fg"><label>Year</label><div class="chips" id="fy"></div></div><div class="fg"><label>Shipping mode</label><div class="chips" id="fd"></div></div></div></header>
+<div class="grid" id="kpis"></div>
+<div class="grid" style="margin-top:14px">
+<div class="card s8"><h2>Order volume & late-delivery trend <small>bars = order lines · line = late %</small></h2><svg id="trend" viewBox="0 0 760 240" width="100%"></svg></div>
+<div class="card s4"><h2>Delivery status mix</h2><div class="donut"><div class="ring" id="ring"><b id="ringv"></b></div><div class="leg" id="leg"></div></div></div>
+<div class="card s5"><h2>Late % by shipping mode <small>real vs scheduled days</small></h2><div id="modes"></div></div>
+<div class="card s7"><h2>Worst regions by late % <small>top 10 (current filters)</small></h2><div id="regs"></div></div>
+<div class="card s6"><h2>Top categories by profit <small>margin shown right</small></h2><div id="cats"></div></div>
+<div class="card s6"><h2>Mode × Region late-delivery heatmap <small>full dataset</small></h2><div class="heat" id="heat"></div>
+<div class="scorer"><span style="font-size:12px;color:var(--mut)">Risk scorer:</span><select id="sm"></select><select id="sr"></select><b id="sv" style="font-size:18px"></b><span id="st" class="pill"></span></div></div>
+<div class="card s7"><h2>Highest operational-risk orders <small>risk = P(late) × order value</small></h2><table><thead><tr><th>Order</th><th>Date</th><th>Mode</th><th>Region</th><th>Sales</th><th>P(late)</th><th>At risk</th><th>Outcome</th></tr></thead><tbody id="top"></tbody></table></div>
+<div class="card s5"><h2>Late-delivery prediction model <small>Gradient Boosting</small></h2><div class="met" id="met"></div><div id="fi"></div></div>
+<div class="card s12"><h2>Recommendations</h2><div class="rec">
+<div><b>1 · Re-baseline SLAs</b><p>First Class always takes 2 days but promises 1 (95% “late”). Second Class averages ~4 vs 2 promised. Fixing promises beats fixing carriers.</p></div>
+<div><b>2 · Buffer Standard Class</b><p>Standard runs 2–6 days vs 4 promised. It is 41% of all late lines purely due to volume. Promise 6 days or add carrier penalties.</p></div>
+<div><b>3 · Earlier cut-off</b><p>Afternoon/evening orders are ~6 pts more likely to be late than morning ones. Add a second picking wave or earlier dispatch cut-off.</p></div>
+<div><b>4 · Score at checkout</b><p>Use the ML model (AUC 0.79, precision 85%) to flag high-risk orders, show honest dates and offer a faster mode.</p></div>
+<div><b>5 · Discount discipline</b><p>Profit per line falls from ~$24 (0–5% off) to ~$18 (20–25% off). 18.7% of lines lose money (−$3.9M).</p></div>
+<div><b>6 · Weekly monitoring</b><p>Track late %, average delay and the mode × region matrix. Alert when any cell moves &gt;5 pts.</p></div></div></div>
+</div><footer>Source: DataCo Smart Supply Chain (Mendeley Data, CC BY 4.0) · Region differences are small (49–58%); shipping mode is the dominant driver. Supplier field not in dataset, so Shipping Mode is the carrier proxy.</footer></div>
+<script>
+const D=/*DATA*/;const $=i=>document.getElementById(i),S={m:'All',y:'All',d:'All'};
+const f0=n=>Math.round(n).toLocaleString('en-US'),pc=n=>(n*100).toFixed(1)+'%',usd=n=>'$'+(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(0)+'K':n.toFixed(0));
+function chips(id,list,k){const e=$(id);e.innerHTML='';['All',...list].forEach(v=>{const b=document.createElement('button');b.className='chip'+(S[k]==v?' on':'');b.textContent=v;b.onclick=()=>{S[k]=v;chips('fm',D.mk,'m');chips('fy',D.yrs,'y');chips('fd',D.md,'d');render()};e.appendChild(b)})}
+const ok=(mi,mo,yr)=>(S.m=='All'||D.mk[mi]==S.m)&&(S.d=='All'||D.md[mo]==S.d)&&(yr==null||S.y=='All'||yr==S.y);
+function render(){
+ let t={n:0,l:0,s:0,p:0,r:0,c:0,a:0,o:0,x:0,ls:0,h:0};const tr={},rg={},md={};D.md.forEach((m,i)=>md[i]={n:0,l:0,r:0,c:0,s:0,p:0});
+ for(const r of D.A){const [ym,mi,ri,mo,n,l,s,p,rl,sc,a,o,x,ls,h]=r;if(!ok(mi,mo,null))continue;const y=D.yms[ym].slice(0,4);
+  const q=tr[ym]||(tr[ym]={n:0,l:0});q.n+=n;q.l+=l;
+  if(S.y!='All'&&y!=S.y)continue;
+  t.n+=n;t.l+=l;t.s+=s;t.p+=p;t.r+=rl;t.c+=sc;t.a+=a;t.o+=o;t.x+=x;t.ls+=ls;t.h+=h;
+  const g=rg[ri]||(rg[ri]={n:0,l:0});g.n+=n;g.l+=l;const m=md[mo];m.n+=n;m.l+=l;m.r+=rl;m.c+=sc;m.s+=s;m.p+=p}
+ const K=[['Total sales',usd(t.s),'#3b82f6',f0(t.n)+' order lines'],['Total profit',usd(t.p),'#14b8a6','Margin '+pc(t.p/t.s||0)],['Late delivery rate',pc(t.l/t.n||0),'#ef4444',f0(t.l)+' late lines'],['On-time / early',pc((t.a+t.o)/t.n||0),'#14b8a6','Early '+pc(t.a/t.n||0)+' · On time '+pc(t.o/t.n||0)],
+ ['Avg shipping days',(t.r/t.n||0).toFixed(2),'#8b5cf6','Scheduled '+(t.c/t.n||0).toFixed(2)],['Avg delay (days)',((t.r-t.c)/t.n||0).toFixed(2),'#f97316','Real minus scheduled'],['Loss-making lines',pc(t.ls/t.n||0),'#ef4444',f0(t.ls)+' lines'],['High-risk lines (≥75%)',pc(t.h/t.n||0),'#f97316',f0(t.h)+' flagged by ML']];
+ $('kpis').innerHTML=K.map((k,i)=>`<div class="card kpi" style="--c:${k[2]};animation-delay:${i*50}ms"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[3]}</div></div>`).join('');
+ // trend
+ const keys=Object.keys(tr).map(Number).sort((a,b)=>a-b),mx=Math.max(...keys.map(k=>tr[k].n),1),W=760,H=240,pl=34,bw=(W-pl-10)/keys.length;let sv='';
+ [0,.5,1].forEach(g=>{const y=H-30-g*(H-50);sv+=`<line x1="${pl}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#ffffff14"/><text x="2" y="${y+3}">${pc(g)}</text>`});
+ let pts=[];keys.forEach((k,i)=>{const q=tr[k],x=pl+i*bw,h=q.n/mx*(H-60),hi=S.y=='All'||D.yms[k].slice(0,4)==S.y;sv+=`<rect x="${x+1}" y="${H-30-h}" width="${bw-2}" height="${h}" rx="2" fill="#3b82f6" opacity="${hi?.8:.2}"><title>${D.yms[k]}: ${f0(q.n)} lines, late ${pc(q.l/q.n||0)}</title></rect>`;pts.push([x+bw/2,H-30-(q.l/q.n||0)*(H-50)]);if(i%4==0)sv+=`<text x="${x}" y="${H-12}">${D.yms[k]}</text>`});
+ sv+=`<path d="M${pts.map(p=>p.join(',')).join('L')}" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round"/>`;$('trend').innerHTML=sv;
+ // donut
+ const seg=[['Late',t.l,'#ef4444'],['Advance',t.a,'#14b8a6'],['On time',t.o,'#3b82f6'],['Canceled',t.x,'#64748b']];let a0=0,cg=[];seg.forEach(s=>{const e=a0+s[1]/t.n*360;cg.push(`${s[2]} ${a0}deg ${e}deg`);a0=e});
+ $('ring').style.background=`conic-gradient(${cg.join(',')})`;$('ringv').textContent=pc(t.l/t.n||0);$('leg').innerHTML=seg.map(s=>`<div><i style="background:${s[2]}"></i>${s[0]} <b>${pc(s[1]/t.n||0)}</b></div>`).join('');
+ // modes
+ $('modes').innerHTML=D.md.map((m,i)=>{const q=md[i];if(!q.n)return`<div class="row"><span class="n">${m}</span><div class="bar"></div><span class="v">–</span></div>`;const r=q.l/q.n;return`<div class="row" style="grid-template-columns:105px 1fr 50px"><span class="n">${m}</span><div class="bar"><i style="width:${r*100}%;--c:${r>.7?'#ef4444':r>.5?'#f97316':'#14b8a6'}"></i></div><span class="v">${pc(r)}</span></div><div style="font-size:10px;color:var(--mut);margin:-4px 0 4px 113px">${(q.r/q.n).toFixed(2)} real vs ${(q.c/q.n).toFixed(2)} scheduled days</div>`}).join('');
+ // regions
+ const rr=Object.entries(rg).map(([i,g])=>[D.rg[i],g.l/g.n,g.n]).filter(x=>x[2]>0).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ $('regs').innerHTML=rr.map(x=>`<div class="row"><span class="n">${x[0]}</span><div class="bar"><i style="width:${(x[1]-.3)/.5*100}%;--c:#ef4444"></i></div><span class="v">${pc(x[1])}</span></div>`).join('')+'<div style="font-size:10px;color:var(--mut)">Bars start at 30% to show differences; regional spread is small.</div>';
+ // categories
+ const ct={};for(const r of D.B){const [yi,mi,mo,ci,n,l,s,p]=r;if(!ok(mi,mo,D.yrs[yi]))continue;const c=ct[ci]||(ct[ci]={s:0,p:0});c.s+=s;c.p+=p}
+ const cl=Object.entries(ct).map(([i,c])=>[D.cats[i],c.p,c.s]).sort((a,b)=>b[1]-a[1]).slice(0,10),cm=Math.max(...cl.map(x=>x[1]),1);
+ $('cats').innerHTML=cl.map(x=>`<div class="row" style="grid-template-columns:130px 1fr 92px"><span class="n">${x[0]}</span><div class="bar"><i style="width:${x[1]/cm*100}%;--c:#14b8a6"></i></div><span class="v">${usd(x[1])} · ${pc(x[1]/x[2])}</span></div>`).join('');
+}
+const hc=v=>{const t=Math.min(Math.max((v-.3)/.7,0),1);return`hsl(${(1-t)*130},65%,${32+t*0}%)`};
+function heat(){let h='<div class="h"></div>'+D.md.map(m=>`<div class="h">${m}</div>`).join('');D.rg.forEach((g,i)=>{h+=`<div class="r">${g}</div>`+D.H[i].map(v=>`<div style="background:${hc(v)}">${(v*100).toFixed(0)}%</div>`).join('')});$('heat').innerHTML=h;
+ $('sm').innerHTML=D.md.map(m=>`<option>${m}</option>`).join('');$('sr').innerHTML=D.rg.map(m=>`<option>${m}</option>`).join('');
+ const sc=()=>{const v=D.H[$('sr').selectedIndex][$('sm').selectedIndex];$('sv').textContent=pc(v);const t=v>=.75?['HIGH','#ef4444']:v>=.5?['MEDIUM','#f97316']:['LOW','#14b8a6'];$('st').textContent=t[0];$('st').style.background=t[1]};$('sm').onchange=$('sr').onchange=sc;sc()}
+function statics(){$('top').innerHTML=D.T.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>$${f0(r[4])}</td><td>${pc(r[5])}</td><td><b>$${f0(r[6])}</b></td><td><span class="pill" style="background:${r[7]?'#ef444433':'#14b8a633'}">${r[7]?'Late':'OK'}</span></td></tr>`).join('');
+ const R=D.res;$('met').innerHTML=[['ROC-AUC',R.auc.toFixed(3)],['Precision',pc(R.prec)],['Recall',pc(R.rec)],['Accuracy',pc(R.acc)]].map(m=>`<div><b>${m[1]}</b><span>${m[0]}</span></div>`).join('');
+ const mx=D.fi[0][1];$('fi').innerHTML='<div style="font-size:11px;color:var(--mut);margin-bottom:4px">Feature importance (permutation, AUC drop)</div>'+D.fi.map(f=>`<div class="row" style="grid-template-columns:105px 1fr 48px"><span class="n">${f[0]}</span><div class="bar"><i style="width:${f[1]/mx*100}%;--c:#8b5cf6"></i></div><span class="v">${f[1].toFixed(3)}</span></div>`).join('')}
+chips('fm',D.mk,'m');chips('fy',D.yrs,'y');chips('fd',D.md,'d');heat();statics();render();
+</script></body></html>
