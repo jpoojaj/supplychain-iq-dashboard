@@ -24,8 +24,9 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{color:var(--mut);fon
 .scorer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}select{background:#0b1630;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px}
 footer{text-align:center;color:var(--mut);font-size:11px;margin:20px 0}
 @media(max-width:900px){.kpi{grid-column:span 6}.s8,.s7,.s6,.s5,.s4{grid-column:span 12}}
+.pjwm{position:fixed;bottom:14px;right:16px;z-index:9999;background:rgba(15,20,36,.82);color:#fff;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.03em;border:1px solid rgba(255,255,255,.25);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
 </style></head><body><div class="wrap">
-<header><div><h1>SupplyChain IQ</h1><div class="sub">Smart Supply Chain Intelligence · DataCo dataset · 180,519 order lines · Jan 2015 – Jan 2018</div></div>
+<header><div><h1>SupplyChain IQ</h1><div class="sub">Smart Supply Chain Intelligence · DataCo dataset · 180,519 order lines · Jan 2015 – Jan 2018 · Built by Pooja J</div></div>
 <div class="filters"><div class="fg"><label>Market</label><div class="chips" id="fm"></div></div><div class="fg"><label>Year</label><div class="chips" id="fy"></div></div><div class="fg"><label>Shipping mode</label><div class="chips" id="fd"></div></div></div></header>
 <div class="grid" id="kpis"></div>
 <div class="grid" style="margin-top:14px">
@@ -87,4 +88,4 @@ function statics(){$('top').innerHTML=D.T.map(r=>`<tr><td>${r[0]}</td><td>${r[1]
  const R=D.res;$('met').innerHTML=[['ROC-AUC',R.auc.toFixed(3)],['Precision',pc(R.prec)],['Recall',pc(R.rec)],['Accuracy',pc(R.acc)]].map(m=>`<div><b>${m[1]}</b><span>${m[0]}</span></div>`).join('');
  const mx=D.fi[0][1];$('fi').innerHTML='<div style="font-size:11px;color:var(--mut);margin-bottom:4px">Feature importance (permutation, AUC drop)</div>'+D.fi.map(f=>`<div class="row" style="grid-template-columns:105px 1fr 48px"><span class="n">${f[0]}</span><div class="bar"><i style="width:${f[1]/mx*100}%;--c:#8b5cf6"></i></div><span class="v">${f[1].toFixed(3)}</span></div>`).join('')}
 chips('fm',D.mk,'m');chips('fy',D.yrs,'y');chips('fd',D.md,'d');heat();statics();render();
-</script></body></html>
+</script><div class="pjwm">Pooja J · jpoojaj.github.io</div></body></html>
